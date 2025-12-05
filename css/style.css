@@ -1,0 +1,854 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Layout / background */
+:root {
+  --bg-main: #050608;
+  --bg-elevated: rgba(12, 16, 22, 0.95);
+  --accent: #21c78a;
+  --accent-soft: rgba(33, 199, 138, 0.12);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-soft: rgba(148, 163, 184, 0.2);
+}
+.card-soft,
+.hero-card,
+.modal-soft {
+color: #f5f5f5; /* texte blanc clair */
+}
+.card-soft .tech-stack,
+.card-soft ul li,
+.card-soft h3,
+.card-soft p,
+.hero-card p,
+.hero-card .hero-chip {
+color: #f5f5f5; /* forcer texte clair dans toutes les cartes */
+}
+.animated-bg {
+position: fixed;
+inset: 0;
+z-index: 0;
+background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #1e293b);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+opacity: 0.85;
+filter: blur(1.5px);
+}
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* Déjà présent dans ton CSS */
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+.reveal-on-scroll.is-visible {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+/* Texte général blanc clair */
+.card-soft,
+.hero-card,
+.modal-soft,
+body,
+.form-control,
+.form-select,
+.badge-soft,
+.timeline-content,
+.timeline-dot,
+.navbar,
+.section,
+.section-header,
+.section-subtitle,
+.typewriter,
+small,
+.small {
+color: #f9fafb !important; /* blanc clair */
+}
+/* Conserver les textes accentués et gradient */
+.text-accent {
+color: var(--accent) !important;
+}
+.text-gradient {
+background: linear-gradient(120deg, #f9fafb, var(--accent));
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+/* Lien soft, border et hover restent inchangés */
+.link-soft {
+color: #f9fafb;
+text-decoration: none;
+border-bottom: 1px dashed rgba(148, 163, 184, 0.6);
+}
+.link-soft:hover {
+color: var(--accent);
+border-color: var(--accent);
+}
+/* Placeholder texte dans formulaire */
+::placeholder {
+color: #f9fafb !important;
+opacity: 1;
+}
+@keyframes bgMove {
+  0% {
+transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+transform: translate3d(-12px, -10px, 0) scale(1.03);
+  }
+  100% {
+transform: translate3d(10px, 10px, 0) scale(1.05);
+  }
+}
+.overlay-app {
+position: relative;
+z-index: 1;
+background: linear-gradient(
+to bottom,
+rgba(5, 6, 8, 0.95),
+rgba(5, 6, 8, 0.98)
+  );
+}
+/* Hero */
+.hero {
+padding-top: 0.75rem;
+}
+/* Cards / sections */
+.section {
+padding-top: 0.5rem;
+padding-bottom: 0.5rem;
+}
+.section-header {
+margin-bottom: 0.75rem;
+}
+.section-title {
+font-size: 1.25rem;
+margin: 0 0 0.1rem;
+}
+.section-subtitle {
+font-size: 0.825rem;
+color: var(--text-muted);
+margin: 0;
+}
+/* Badges */
+.badge-soft {
+display: inline-flex;
+align-items: center;
+padding: 0.18rem 0.55rem;
+border-radius: 999px;
+background: rgba(15, 23, 42, 0.96);
+border: 1px solid rgba(148, 163, 184, 0.4);
+font-size: 0.7rem;
+color: var(--text-main);
+}
+.badge-group {
+display: flex;
+flex-wrap: wrap;
+gap: 0.25rem;
+}
+.tech-stack {
+font-style: italic;
+}
+/* Timeline */
+.timeline {
+position: relative;
+padding-left: 0.85rem;
+}
+.timeline::before {
+content: "";
+position: absolute;
+left: 3px;
+top: 0.15rem;
+bottom: 0.15rem;
+width: 1px;
+background: linear-gradient(
+to bottom,
+rgba(148, 163, 184, 0.1),
+rgba(148, 163, 184, 0.4)
+  );
+}
+.timeline-item {
+position: relative;
+margin-bottom: 0.6rem;
+}
+.timeline-dot {
+position: absolute;
+left: -1px;
+top: 0.2rem;
+width: 9px;
+height: 9px;
+border-radius: 999px;
+background: var(--accent);
+box-shadow: 0 0 0 3px rgba(33, 199, 138, 0.25);
+}
+.timeline-content {
+margin-left: 0.5rem;
+}
+/* Navbar / buttons / links */
+.navbar-brand {
+display: flex;
+align-items: center;
+gap: 0.35rem;
+font-size: 0.95rem;
+}
+.brand-dot {
+width: 12px;
+height: 12px;
+border-radius: 999px;
+background: radial-gradient(circle at 30% 30%, #a7f3d0, var(--accent));
+box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+}
+.nav-link-soft {
+color: var(--text-muted) !important;
+padding: 0.2rem 0.75rem !important;
+border-radius: 999px;
+transition: background 150ms ease, color 150ms ease;
+}
+.nav-link-soft:hover,
+.nav-link-soft:focus,
+.nav-link-soft.active {
+background: rgba(15, 23, 42, 0.85);
+color: #f9fafb !important;
+}
+.btn-accent {
+--bs-btn-bg: var(--accent);
+--bs-btn-border-color: var(--accent);
+--bs-btn-hover-bg: #16a56f;
+--bs-btn-hover-border-color: #16a56f;
+--bs-btn-color: #020617;
+font-weight: 600;
+border-radius: 999px;
+font-size: 0.8rem;
+padding: 0.4rem 0.8rem;
+}
+.btn-outline-accent {
+--bs-btn-color: var(--accent);
+--bs-btn-border-color: var(--accent);
+--bs-btn-hover-bg: var(--accent);
+--bs-btn-hover-border-color: var(--accent);
+--bs-btn-hover-color: #020617;
+border-radius: 999px;
+font-size: 0.8rem;
+padding: 0.4rem 0.8rem;
+}
+.btn-sm {
+padding: 0.3rem 0.7rem;
+font-size: 0.75rem;
+}
+/* Icons / skeleton */
+.icon-btn {
+width: 30px;
+height: 30px;
+border-radius: 999px;
+border: 1px solid rgba(148, 163, 184, 0.6);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 0.9rem;
+color: var(--text-main);
+background: rgba(15, 23, 42, 0.9);
+transition: transform 150ms ease, box-shadow 150ms ease,
+    border-color 150ms ease, background 150ms ease;
+}
+.icon-btn:hover {
+transform: translateY(-1px);
+border-color: rgba(148, 163, 184, 0.9);
+box-shadow: 0 6px 18px rgba(15, 23, 42, 0.9);
+background: rgba(15, 23, 42, 1);
+}
+.link-soft {
+color: var(--text-main);
+text-decoration: none;
+border-bottom: 1px dashed rgba(148, 163, 184, 0.6);
+}
+.link-soft:hover {
+color: var(--accent);
+border-color: var(--accent);
+}
+/* Contact form */
+.form-control,
+.form-select {
+background-color: rgba(15, 23, 42, 0.95);
+border-color: rgba(148, 163, 184, 0.5);
+color: var(--text-main);
+font-size: 0.8rem;
+}
+.form-control:focus,
+.form-select:focus {
+background-color: rgba(15, 23, 42, 0.98);
+border-color: var(--accent);
+box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+color: var(--text-main);
+}
+.form-label-sm {
+font-size: 0.75rem;
+color: var(--text-muted);
+}
+/* Modals */
+.modal-soft {
+background: rgba(12, 16, 24, 0.98);
+border-radius: 1.1rem;
+border: 1px solid var(--border-soft);
+color: var(--text-main);
+backdrop-filter: blur(14px);
+}
+/* Robot placeholder */
+.robot-img-skeleton {
+width: 100%;
+border-radius: 0.75rem;
+border: 1px dashed rgba(148, 163, 184, 0.6);
+height: 90px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: rgba(148, 163, 184, 0.9);
+background: radial-gradient(circle at 30% 30%, #0b1120, #020617);
+}
+/* Animations: fade / reveal */
+.fade-in {
+opacity: 0;
+transform: translateY(6px);
+animation: fadeInUp 500ms ease forwards;
+}
+.delay-1 {
+animation-delay: 80ms;
+}
+.delay-2 {
+animation-delay: 160ms;
+}
+.delay-3 {
+animation-delay: 240ms;
+}
+.delay-4 {
+animation-delay: 320ms;
+}
+@keyframes fadeInUp {
+  to {
+opacity: 1;
+transform: translateY(0);
+  }
+}
+/* Typewriter effect */
+.typewriter {
+position: relative;
+white-space: pre-wrap;
+color: #f9fafb;
+}
+.typewriter::after {
+content: "";
+position: absolute;
+width: 1px;
+height: 1em;
+background-color: #f9fafb;
+right: -2px;
+top: 0.1em;
+animation: caretBlink 700ms steps(1, end) infinite;
+}
+@keyframes caretBlink {
+  0%, 50% {
+opacity: 1;
+  }
+  50.01%, 100% {
+opacity: 0;
+  }
+}
+.reveal-on-scroll {
+opacity: 0;
+transform: translateY(12px);
+transition: opacity 450ms ease, transform 450ms ease;
+}
+.reveal-on-scroll.is-visible {
+opacity: 1;
+transform: translateY(0);
+}
+/* Misc */
+.tracking-tight {
+letter-spacing: -0.02em;
+}
+small,
+.small {
+font-size: 0.8rem;
+}
+/* Mobile tuning */
+@media (max-width: 767.98px) {
+.hero-card {
+max-width: 220px;
+margin-bottom: 0.3rem;
+  }
+.navbar {
+padding-inline: 0.35rem !important;
+  }
+.section {
+padding-inline: 0.75rem;
+  }
+.section-title {
+font-size: 1.1rem;
+  }
+}
+/* ============================================
+   ANIMATIONS PROFESSIONNELLES CYBERSÉCURITÉ
+   PHOTO SANS CADRE - À AJOUTER À style.css
+   ============================================ */
+/* CORRECTION: Assurer que les cartes restent visibles */
+.card-soft,
+.section {
+position: relative;
+z-index: 10;
+}
+/* Retirer le cadre hero-card et rendre transparent */
+.hero-card {
+position: relative;
+background: transparent !important;
+border-radius: 0;
+padding: 0;
+border: none !important;
+box-shadow: none !important;
+max-width: 400px;
+width: 100%;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+/* Container pour l'avatar avec effets cybersécurité */
+.hero-avatar {
+width: 250px;
+height: 250px;
+border-radius: 50%;
+margin: 0 auto 1.5rem;
+padding: 0;
+background: transparent;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+animation: float 6s ease-in-out infinite;
+/* Bordure néon cybersécurité */
+border: 3px solid rgba(33, 199, 138, 0.5);
+box-shadow:
+0 0 20px rgba(33, 199, 138, 0.4),
+0 0 40px rgba(33, 199, 138, 0.2),
+0 0 60px rgba(33, 199, 138, 0.1),
+inset 0 0 20px rgba(33, 199, 138, 0.1);
+}
+/* Animation de flottement */
+@keyframes float {
+  0%, 100% {
+transform: translateY(0px);
+  }
+  50% {
+transform: translateY(-20px);
+  }
+}
+/* Cercle lumineux rotatif style cybersécurité */
+.hero-avatar::before {
+content: '';
+position: absolute;
+inset: -15px;
+border-radius: 50%;
+background: conic-gradient(
+    from 0deg,
+transparent 0deg 160deg,
+rgba(33, 199, 138, 0.5) 180deg,
+transparent 200deg 360deg
+  );
+animation: rotate 4s linear infinite;
+z-index: -1;
+opacity: 0.8;
+}
+/* Cercle pulsant externe */
+.hero-avatar::after {
+content: '';
+position: absolute;
+inset: -25px;
+border-radius: 50%;
+border: 2px dashed rgba(33, 199, 138, 0.3);
+animation: pulse 3s ease-in-out infinite;
+z-index: -2;
+}
+@keyframes rotate {
+  from {
+transform: rotate(0deg);
+  }
+  to {
+transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0%, 100% {
+opacity: 0.3;
+transform: scale(1);
+  }
+  50% {
+opacity: 0.6;
+transform: scale(1.05);
+  }
+}
+/* L'image sans cadre */
+.hero-avatar img {
+width: 100%;
+height: 100%;
+border-radius: 50%;
+object-fit: cover;
+position: relative;
+z-index: 2;
+/* Effet de scan cybersécurité */
+box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+/* Effet hover professionnel */
+.hero-avatar:hover {
+border-color: rgba(33, 199, 138, 0.8);
+box-shadow:
+0 0 30px rgba(33, 199, 138, 0.6),
+0 0 60px rgba(33, 199, 138, 0.4),
+0 0 90px rgba(33, 199, 138, 0.2);
+transform: translateY(-5px) scale(1.02);
+transition: all 0.3s ease;
+}
+.hero-avatar:hover::before {
+animation-duration: 2s;
+}
+/* Points de scan style cybersécurité */
+.hero-card::before {
+content: '';
+position: absolute;
+width: 6px;
+height: 6px;
+background: var(--accent);
+border-radius: 50%;
+top: 25%;
+left: 10%;
+opacity: 0;
+animation: scanPoint1 4s ease-in-out infinite;
+box-shadow: 0 0 10px rgba(33, 199, 138, 1);
+}
+.hero-card::after {
+content: '';
+position: absolute;
+width: 6px;
+height: 6px;
+background: var(--accent);
+border-radius: 50%;
+bottom: 35%;
+right: 15%;
+opacity: 0;
+animation: scanPoint2 4s ease-in-out infinite 2s;
+box-shadow: 0 0 10px rgba(33, 199, 138, 1);
+}
+@keyframes scanPoint1 {
+  0%, 100% {
+opacity: 0;
+transform: scale(0.5);
+  }
+  50% {
+opacity: 1;
+transform: scale(1.2);
+  }
+}
+@keyframes scanPoint2 {
+  0%, 100% {
+opacity: 0;
+transform: scale(0.5);
+  }
+  50% {
+opacity: 1;
+transform: scale(1.2);
+  }
+}
+/* Ligne de scan horizontale (optionnelle) */
+.hero-avatar .scan-line {
+position: absolute;
+width: 100%;
+height: 2px;
+background: linear-gradient(
+90deg,
+transparent,
+rgba(33, 199, 138, 0.8),
+transparent
+  );
+top: 0;
+left: 0;
+animation: scan 3s ease-in-out infinite;
+z-index: 3;
+pointer-events: none;
+}
+@keyframes scan {
+  0% {
+top: 0;
+opacity: 0;
+  }
+  50% {
+opacity: 1;
+  }
+  100% {
+top: 100%;
+opacity: 0;
+  }
+}
+/* Grille hexagonale de fond (effet tech) */
+.hero-card .hex-grid {
+position: absolute;
+width: 300px;
+height: 300px;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+opacity: 0.1;
+z-index: -3;
+pointer-events: none;
+background-image:
+repeating-linear-gradient(
+0deg,
+rgba(33, 199, 138, 0.1) 0px,
+transparent 1px,
+transparent 20px
+    ),
+repeating-linear-gradient(
+90deg,
+rgba(33, 199, 138, 0.1) 0px,
+transparent 1px,
+transparent 20px
+    );
+animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+  from {
+transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* Hero chip et badges sans fond du cadre */
+.hero-chip {
+text-align: center;
+padding: 0.5rem 1rem;
+border-radius: 999px;
+background: rgba(15, 23, 42, 0.8);
+border: 1px solid rgba(33, 199, 138, 0.4);
+backdrop-filter: blur(10px);
+margin-bottom: 0.75rem;
+box-shadow: 0 4px 15px rgba(33, 199, 138, 0.2);
+}
+.hero-badge-row {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+justify-content: center;
+}
+.hero-card .badge-soft {
+background: rgba(15, 23, 42, 0.8);
+border: 1px solid rgba(33, 199, 138, 0.4);
+backdrop-filter: blur(10px);
+transition: all 0.3s ease;
+}
+.hero-card .badge-soft:hover {
+background: rgba(33, 199, 138, 0.2);
+border-color: rgba(33, 199, 138, 0.6);
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(33, 199, 138, 0.3);
+}
+/* Responsive */
+@media (max-width: 767.98px) {
+.hero-avatar {
+width: 200px;
+height: 200px;
+  }
+.hero-card .hex-grid {
+width: 250px;
+height: 250px;
+  }
+}
+/* ============================================
+   ANIMATION EAU ONDULANTE AUTOUR DE CHAQUE CARD
+   ============================================ */
+.card-soft {
+position: relative;
+overflow: hidden;
+border: 1px solid rgba(33, 199, 138, 0.15) !important;
+background: rgba(15, 23, 42, 0.6);
+backdrop-filter: blur(10px);
+transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+/* Effet eau qui tourne autour de la carte */
+.card-soft::before {
+content: '';
+position: absolute;
+top: 0;
+width: 300%;
+height: 300%;
+background: conic-gradient(
+    from 0deg at 50% 50%,
+transparent 0deg,
+rgba(33, 199, 138, 0.15) 60deg,
+rgba(33, 199, 138, 0.4) 90deg,
+rgba(33, 199, 138, 0.15) 120deg,
+transparent 180deg,
+transparent 360deg
+  );
+animation: waterFlow 12s linear infinite;
+pointer-events: none;
+z-index: -1;
+transform: translate(-50%, -50%);
+left: 50%;
+top: 50%;
+opacity: 0.7;
+}
+/* Ondulation douce comme une vague d'eau */
+.card-soft::after {
+content: '';
+position: absolute;
+inset: -2px;
+border-radius: inherit;
+background: linear-gradient(
+45deg,
+transparent 30%,
+rgba(33, 199, 138, 0.25) 50%,
+transparent 70%
+  );
+background-size: 300% 300%;
+animation: waterWave 8s ease-in-out infinite;
+pointer-events: none;
+z-index: -1;
+opacity: 0.6;
+}
+/* Animation du flux rotatif (eau qui tourne autour) */
+@keyframes waterFlow {
+  0% {
+transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+/* Animation de vague douce (effet liquide) */
+@keyframes waterWave {
+  0%, 100% {
+background-position: 0% 50%;
+opacity: 0.4;
+  }
+  50% {
+background-position: 100% 50%;
+opacity: 0.8;
+  }
+}
+/* Hover : la carte "flotte" et l'eau devient plus vive */
+.card-soft:hover {
+transform: translateY(-10px) scale(1.02);
+box-shadow:
+0 20px 40px rgba(0, 0, 0, 0.4),
+0 0 30px rgba(33, 199, 138, 0.4);
+}
+.card-soft:hover::before {
+animation-duration: 6s; /* plus rapide au hover */
+opacity: 1;
+}
+.card-soft:hover::after {
+animation-duration: 4s;
+opacity: 1;
+background: linear-gradient(
+45deg,
+transparent 30%,
+rgba(33, 199, 138, 0.5) 50%,
+transparent 70%
+  );
+}
+/* ============================================================
+   1. DÉFINITION DU CADRE (LE CONTENEUR DU CARROUSEL)
+   ============================================================ */
+.robot-placeholder {
+/* Taille du cadre. J'ai légèrement augmenté la taille pour mieux montrer le robot. */
+width: 200px;
+height: 150px;
+/* Centrage du cadre dans la carte */
+margin-left: auto;
+margin-right: auto;
+/* Style et affichage */
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden; /* CLÉ: Coupe tout ce qui dépasse du cadre */
+border-radius: 8px;
+background: rgba(33, 199, 138, 0.1);
+border: 1px solid rgba(33, 199, 138, 0.3);
+position: relative; /* CLÉ: Nécessaire pour positionner les images en 'absolute' à l'intérieur */
+}
+/* ============================================================
+   2. STYLES DES IMAGES (POUR LE CADRAGE ET L'ANIMATION)
+   ============================================================ */
+.robot-placeholder .robot-slide {
+width: 100%;
+height: 100%;
+/* Positionne toutes les images au même endroit pour la superposition */
+position: absolute;
+top: 0;
+left: 0;
+/* CLÉ DU CADRAGE : Assure que l'image entière est visible dans le cadre de 200x150px */
+object-fit: contain;
+display: block;
+/* CLÉS DE L'ANIMATION: Rendre toutes les images invisibles au départ */
+opacity: 0;
+/* Transition pour créer l'effet de fondu */
+transition: opacity 1s ease-in-out;
+}
+/* Règle pour l'image actuellement visible (gérée par le JavaScript) */
+.robot-placeholder .robot-slide.active {
+opacity: 1; /* Rendre l'image active visible */
+}
+/* ============================================================
+   3. GESTION DE L'ICÔNE (INUTILE SI L'IMAGE EST CHARGÉE)
+   ============================================================ */
+.robot-placeholder .bi-robot {
+position: absolute;
+font-size: 3rem;
+color: rgba(33, 199, 138, 0.5);
+/* Masquer l'icône par défaut si les images sont censées être là */
+display: none;
+}
+/* Afficher l'icône si l'image n'est pas trouvée (bonne pratique) */
+.robot-placeholder img[alt*="robot"]:not([src]) + .bi-robot {
+display: block;
+}
+.btn {
+padding: 0.75rem 1.5rem; /* Plus grand pour les doigts */
+touch-action: manipulation; /* Améliore les taps sur mobile */
+}
+@media (max-width: 767px) {
+.hero-avatar::before, .hero-avatar::after, .card-soft::before, .card-soft::after {
+animation: none; /* Désactive les animations rotatives/pulsantes sur mobile */
+  }
+.animated-bg {
+opacity: 0.5; /* Réduit l'opacité pour moins de charge CPU */
+  }
+}
+.navbar {
+pointer-events: auto;
+}
+.overlay-app {
+position: relative;
+z-index: 1; /* Au lieu de 1000, 1 suffit si animated-bg est à -1 */
+pointer-events: auto; /* Confirme que les clics sont autorisés ici */
+}
+.animated-bg {
+position: fixed; /* Ou 'absolute' si vous préférez, mais fixed est mieux pour couvrir tout l'écran */
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -1; /* Place derrière tout le contenu */
+pointer-events: none; /* Déjà présent, mais on le confirme */
+}
+#bubble-bg {
+width: 100%; /* Assure que le canvas remplit la div */
+height: 100%;
+pointer-events: none;
+}
